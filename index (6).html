@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kunlik xarajatlar</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12181B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Xarajatlar">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #12181B;
+    --surface: #1A2226;
+    --surface-2: #212A2F;
+    --edge: #2A343A;
+    --gold: #F2C14E;
+    --gold-dim: #B99236;
+    --teal: #5FB49C;
+    --red: #E2716B;
+    --ink: #ECE7DC;
+    --ink-dim: #8B96A0;
+    --ink-faint: #5A646B;
+    --label: #C7CFD5;
+    --ease: cubic-bezier(.4,0,.2,1);
+  }
+  *{box-sizing:border-box;}
+  html, body{ height:100%; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(560px 420px at 12% 8%, rgba(242,193,78,0.16), transparent 60%),
+      radial-gradient(520px 460px at 88% 18%, rgba(95,180,156,0.16), transparent 60%),
+      radial-gradient(600px 500px at 30% 92%, rgba(226,113,107,0.10), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+    padding:32px 16px 140px;
+  }
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-dim);
+    margin:0 0 4px;
+  }
+  h1{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 28px;
+    color:var(--ink);
+  }
+
+  /* ---- Hero ---- */
+  .hero{
+    background:rgba(26,34,38,0.5);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    padding:26px 24px;
+    margin-bottom:32px;
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    box-shadow:0 8px 32px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .hero-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:16px;
+  }
+  .hero-row:last-child{margin-bottom:0;}
+  .hero-label{
+    font-size:12px;
+    color:var(--label);
+  }
+  .hero-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:32px;
+    font-weight:700;
+    color:var(--gold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing:-0.01em;
+  }
+  .hero-num.small{font-size:20px; color:var(--teal); font-weight:600;}
+  .divider{
+    border:none;
+    border-top:1px dashed var(--edge);
+    margin:16px 0;
+  }
+
+  /* ---- Cards ---- */
+  .card{
+    background:rgba(26,34,38,0.5);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    padding:22px 20px;
+    margin-bottom:28px;
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    box-shadow:0 8px 32px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .card h2{
+    font-size:12px;
+    font-weight:500;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin:0 0 16px;
+  }
+
+  /* ---- Form fields ---- */
+  .field{margin-bottom:16px;}
+  .field:last-of-type{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:12px;
+    color:var(--label);
+    margin-bottom:7px;
+  }
+  input, select, .select-btn{
+    width:100%;
+    background:rgba(33,42,47,0.45);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:8px;
+    color:var(--ink);
+    padding:11px 12px;
+    font-size:14px;
+    font-family:'IBM Plex Sans', sans-serif;
+    outline:none;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease), background-color 220ms var(--ease);
+  }
+  input::placeholder{
+    color: var(--ink-faint);
+    opacity:1;
+  }
+  input:focus, select:focus, .select-btn:focus{
+    border-color:var(--gold-dim);
+    box-shadow: 0 0 0 3px rgba(185,146,54,0.16);
+  }
+  .row2{display:flex; gap:12px;}
+  .row2 > div{flex:1;}
+
+  /* ---- Amount input with custom stepper ---- */
+  .amount-field{
+    position:relative;
+    display:flex;
+    align-items:stretch;
+  }
+  .amount-field input{
+    padding-right:76px;
+  }
+  .amount-field input::-webkit-outer-spin-button,
+  .amount-field input::-webkit-inner-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+  }
+  .amount-field input[type=number]{
+    -moz-appearance:textfield;
+  }
+  .stepper{
+    position:absolute;
+    right:6px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    align-items:center;
+    gap:4px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:7px;
+    padding:3px;
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .step-btn{
+    width:26px;
+    height:26px;
+    border-radius:5px;
+    border:1px solid rgba(255,255,255,0.06);
+    background:rgba(255,255,255,0.04);
+    color:var(--ink-dim);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:15px;
+    line-height:1;
+    user-select:none;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 120ms var(--ease);
+  }
+  .step-btn svg{width:12px; height:12px;}
+  .step-btn:hover{
+    background:rgba(242,193,78,0.14);
+    color:var(--gold);
+    border-color:rgba(242,193,78,0.3);
+  }
+  .step-btn:active{
+    transform:scale(0.88);
+    background:rgba(242,193,78,0.22);
+  }
+
+  /* ---- Custom category dropdown ---- */
+  .custom-select{position:relative;}
+  .select-btn{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    cursor:pointer;
+    user-select:none;
+  }
+  .select-arrow{
+    flex-shrink:0;
+    color:var(--ink-dim);
+    transition: transform 260ms var(--ease);
+  }
+  .custom-select.open .select-arrow{
+    transform: rotate(180deg);
+  }
+  .select-list{
+    position:absolute;
+    left:0; right:0;
+    top:calc(100% + 6px);
+    margin:0;
+    padding:4px;
+    list-style:none;
+    background:rgba(33,42,47,0.7);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:10px;
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transform-origin:top center;
+    transform:scaleY(0.94) translateY(-4px);
+    transition: max-height 280ms var(--ease), opacity 200ms var(--ease), transform 240ms var(--ease);
+    z-index:30;
+    backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:0 12px 28px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .custom-select.open .select-list{
+    max-height:280px;
+    opacity:1;
+    transform:scaleY(1) translateY(0);
+  }
+  .select-list li{
+    padding:9px 10px;
+    border-radius:5px;
+    font-size:14px;
+    color:var(--ink);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .select-list li:hover{
+    background:var(--surface);
+    color:var(--gold);
+  }
+  .select-list li.active{
+    color:var(--gold);
+    font-weight:500;
+  }
+
+  /* ---- Category icons ---- */
+  .cat-icon{
+    width:16px;
+    height:16px;
+    flex-shrink:0;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .cat-icon svg{width:100%; height:100%;}
+  .select-value-wrap{
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+
+  /* ---- Custom calendar ---- */
+  .cal-icon{
+    color:var(--ink-dim);
+    flex-shrink:0;
+  }
+  .calendar-panel{
+    position:absolute;
+    left:0; right:0;
+    top:calc(100% + 6px);
+    padding:16px 14px 12px;
+    background:linear-gradient(165deg, rgba(40,50,57,0.78), rgba(16,21,24,0.86));
+    border:1px solid rgba(255,255,255,0.09);
+    border-radius:14px;
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transform-origin:top center;
+    transform:scaleY(0.94) translateY(-4px);
+    transition: max-height 300ms var(--ease), opacity 200ms var(--ease), transform 260ms var(--ease);
+    z-index:30;
+    backdrop-filter:blur(22px) saturate(160%);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    box-shadow:0 14px 32px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .custom-select.open .calendar-panel{
+    max-height:420px;
+    opacity:1;
+    transform:scaleY(1) translateY(0);
+  }
+  .cal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .cal-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:0.02em;
+  }
+  .cal-nav{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:7px;
+    width:28px;
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--ink-dim);
+    cursor:pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .cal-nav svg{width:16px; height:16px;}
+  .cal-nav:hover{background:rgba(255,255,255,0.1); color:var(--gold);}
+  .cal-weekdays{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    margin-bottom:4px;
+  }
+  .cal-weekdays span{
+    text-align:center;
+    font-size:11px;
+    color:var(--ink-faint);
+    padding-bottom:6px;
+  }
+  .cal-days{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    row-gap:3px;
+  }
+  .cal-day{
+    background:none;
+    border:none;
+    width:100%;
+    aspect-ratio:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-family:'IBM Plex Sans', sans-serif;
+    color:var(--ink);
+    border-radius:50%;
+    cursor:pointer;
+    position:relative;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease);
+  }
+  .cal-day:hover{background:rgba(255,255,255,0.08);}
+  .cal-day.muted{color:var(--ink-faint);}
+  .cal-day.today{box-shadow:inset 0 0 0 1px var(--gold-dim);}
+  .cal-day.selected{
+    background:var(--gold);
+    color:#241B05;
+    font-weight:600;
+  }
+  .cal-footer{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px dashed rgba(255,255,255,0.1);
+  }
+  .cal-link{
+    background:none;
+    border:none;
+    color:var(--teal);
+    font-size:12px;
+    font-weight:500;
+    cursor:pointer;
+    padding:4px 6px;
+    transition: color 160ms var(--ease);
+  }
+  .cal-link:hover{color:var(--gold);}
+
+  button.add-btn{
+    width:100%;
+    background:var(--gold);
+    color:#241B05;
+    border:none;
+    border-radius:6px;
+    padding:12px;
+    font-size:14px;
+    font-weight:600;
+    font-family:'IBM Plex Sans', sans-serif;
+    cursor:pointer;
+    margin-top:4px;
+    transition: transform 170ms var(--ease), filter 170ms var(--ease);
+  }
+  button.add-btn:hover{filter:brightness(1.05);}
+  button.add-btn:active{transform:scale(0.95);}
+
+  /* ---- Entries list ---- */
+  .day-group{margin-bottom:20px;}
+  .day-group:last-child{margin-bottom:0;}
+  .day-head{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+    padding:0 2px 8px;
+    border-bottom:1px solid var(--edge);
+    margin-bottom:8px;
+  }
+  .entry{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    padding:7px 2px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+  .entry .name{
+    color:var(--ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .entry .cat{
+    color:var(--teal);
+    font-size:11px;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    flex-shrink:0;
+  }
+  .entry .cat .cat-icon{
+    width:12px;
+    height:12px;
+  }
+  .entry .leader{
+    flex:1;
+    border-bottom:1px dotted var(--ink-faint);
+    height:0;
+    transform:translateY(-4px);
+    min-width:8px;
+  }
+  .entry .amt{
+    color:var(--ink);
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .entry .del{
+    background:none;
+    border:none;
+    color:var(--ink-faint);
+    cursor:pointer;
+    font-size:15px;
+    padding:0 0 0 6px;
+    line-height:1;
+    transition: color 180ms var(--ease), transform 180ms var(--ease);
+  }
+  .entry .del:hover{color:var(--red); transform:scale(1.15);}
+  .empty{
+    text-align:center;
+    color:var(--ink-faint);
+    font-size:13px;
+    padding:30px 0;
+    animation: fadeIn 260ms var(--ease);
+  }
+
+  /* ---- Breakdown ---- */
+  .breakdown-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+    font-size:13px;
+  }
+  .breakdown-row:last-child{margin-bottom:0;}
+  .breakdown-row .cname{
+    width:120px;
+    flex-shrink:0;
+    color:var(--label);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    overflow:hidden;
+  }
+  .breakdown-row .cname span:last-child{
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .bar-bg{
+    flex:1;
+    height:8px;
+    background:rgba(255,255,255,0.06);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    border-radius:4px;
+    transition: width 320ms var(--ease), background-color 220ms var(--ease);
+  }
+  .breakdown-row .bamt{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--label);
+    width:70px;
+    text-align:right;
+    flex-shrink:0;
+  }
+  .status{
+    font-size:11px;
+    color:var(--ink-faint);
+    text-align:center;
+    margin-top:24px;
+  }
+  .install-btn{
+    display:none;
+    width:100%;
+    background:rgba(185,146,54,0.14);
+    color:var(--gold);
+    border:1px solid rgba(242,193,78,0.35);
+    border-radius:10px;
+    padding:11px;
+    font-size:13px;
+    font-weight:600;
+    font-family:'IBM Plex Sans', sans-serif;
+    cursor:pointer;
+    margin-bottom:24px;
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    transition: transform 170ms var(--ease), filter 170ms var(--ease);
+  }
+  .install-btn:active{transform:scale(0.97);}
+  .install-btn.show{display:block;}
+
+  /* ---- Animations ---- */
+  @keyframes fadeIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
+  }
+  @keyframes entrySlideFade{
+    from{ opacity:0; transform:translateY(-10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  #entriesList, #breakdown{
+    animation: fadeIn 240ms var(--ease);
+  }
+  .entry-enter{
+    animation: entrySlideFade 280ms var(--ease);
+  }
+
+  /* ---- Tab views ---- */
+  .view{
+    display:none;
+  }
+  .view.active{
+    display:block;
+    animation: fadeIn 260ms var(--ease);
+  }
+
+  /* ---- Bottom navigation ---- */
+  .bottom-nav{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(20,26,29,0.72);
+    border-top:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(22px) saturate(160%);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    box-shadow:0 -8px 24px rgba(0,0,0,0.3);
+    z-index:40;
+  }
+  .nav-item{
+    background:none;
+    border:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    color:var(--ink-faint);
+    font-size:11px;
+    font-family:'IBM Plex Sans', sans-serif;
+    cursor:pointer;
+    padding:6px 12px;
+    flex:1;
+    transition: color 220ms var(--ease);
+  }
+  .nav-item svg{
+    width:21px;
+    height:21px;
+    transition: transform 220ms var(--ease);
+  }
+  .nav-item.active{
+    color:var(--gold);
+  }
+  .nav-item.active svg{
+    transform:translateY(-2px);
+  }
+  .fab{
+    position:fixed;
+    left:50%;
+    bottom:52px;
+    transform:translateX(-50%);
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:var(--gold);
+    color:#241B05;
+    border:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 10px 24px rgba(242,193,78,0.35), 0 4px 12px rgba(0,0,0,0.35);
+    z-index:41;
+    transition: transform 170ms var(--ease), box-shadow 170ms var(--ease);
+  }
+  .fab svg{
+    width:24px;
+    height:24px;
+  }
+  .fab:active{
+    transform:translateX(-50%) scale(0.92);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Shaxsiy hisob</p>
+  <h1>Kunlik xarajatlar</h1>
+
+  <button class="install-btn" id="installBtn">📲 Ilovani telefonga o'rnatish</button>
+
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="hero-row">
+        <span class="hero-label">Bugun sarflandi</span>
+        <span class="hero-num" id="todayTotal">0 so'm</span>
+      </div>
+      <hr class="divider">
+      <div class="hero-row">
+        <span class="hero-label">Shu oy jami</span>
+        <span class="hero-num small" id="monthTotal">0 so'm</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Yangi xarajat qo'shish</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="amount">Summa (so'm)</label>
+          <div class="amount-field">
+            <input type="number" id="amount" placeholder="15000" min="0" step="1">
+            <div class="stepper">
+              <button type="button" class="step-btn" id="amountMinus" aria-label="1000 ayirish">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+              <button type="button" class="step-btn" id="amountPlus" aria-label="1000 qo'shish">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="dateBtn">Sana</label>
+          <div class="custom-select" id="dateSelect">
+            <button type="button" class="select-btn" id="dateBtn" aria-haspopup="dialog" aria-expanded="false">
+              <span id="dateValue">01.07.2026</span>
+              <svg class="cal-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 3v4M16 3v4M3.5 9.5h17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="calendar-panel" id="calendarPanel" role="dialog">
+              <div class="cal-header">
+                <button type="button" class="cal-nav" id="calPrev" aria-label="Oldingi oy">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <span class="cal-title" id="calTitle">Iyul 2026</span>
+                <button type="button" class="cal-nav" id="calNext" aria-label="Keyingi oy">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="cal-weekdays">
+                <span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span>
+              </div>
+              <div class="cal-days" id="calDays"></div>
+              <div class="cal-footer">
+                <button type="button" class="cal-link" id="calToday">Bugun</button>
+                <button type="button" class="cal-link" id="calClose">Yopish</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="categoryBtn">Toifa</label>
+        <div class="custom-select" id="categorySelect">
+          <button type="button" class="select-btn" id="categoryBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="select-value-wrap">
+              <span class="cat-icon" id="categoryIconDisplay"></span>
+              <span id="categoryValue">Oziq-ovqat</span>
+            </span>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="select-list" id="categoryList" role="listbox"></ul>
+        </div>
+      </div>
+      <div class="field">
+        <label for="note">Izoh (ixtiyoriy)</label>
+        <input type="text" id="note" placeholder="Masalan: kofe, taksi...">
+      </div>
+      <button class="add-btn" id="addBtn">Qo'shish</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-entries">
+    <div class="card">
+      <h2>Yozuvlar</h2>
+      <div id="entriesList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-stats">
+    <div class="card">
+      <h2>Shu oy toifalar bo'yicha</h2>
+      <div id="breakdown"></div>
+    </div>
+  </section>
+
+  <p class="status" id="status">Yuklanmoqda...</p>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="home">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 11.5L12 5l8 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 10v8.5a1 1 0 0 0 1 1h3.5v-5h3v5H17a1 1 0 0 0 1-1V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Bosh sahifa</span>
+  </button>
+  <button class="nav-item" data-view="entries">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 6.5h14M5 12h14M5 17.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span>Yozuvlar</span>
+  </button>
+  <button class="nav-item" data-view="stats">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 19V10M12 19V5M19 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Statistika</span>
+  </button>
+</nav>
+<button class="fab" id="fabBtn" aria-label="Xarajat qo'shish">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<script>
+const STORAGE_KEY = 'expense_entries';
+
+const CATEGORY_META = {
+  "Oziq-ovqat": {
+    color: "#6FCF97",
+    icon: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 9h16l-1.5 9.5a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9V7a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="1.8"/></svg>'
+  },
+  "Transport": {
+    color: "#5FA8E0",
+    icon: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 16V12l2-5h12l2 5v4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 16h16M7 16v2M17 16v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.5" cy="16" r="1.4" fill="currentColor"/><circle cx="16.5" cy="16" r="1.4" fill="currentColor"/></svg>'
+  },
+  "Kiyim-kechak": {
+    color: "#C991E8",
+    icon: '<svg viewBox="0 0 24 24" fill="none"><path d="M8 4 4 7l2 3 2-1v10h8V9l2 1 2-3-4-3-1.5 1.5h-3L8 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+  },
+  "Ta'lim": {
+    color: "#8DA6F2",
+    icon: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2 2 0 0 1 6 4h5v16H6a2 2 0 0 1-2-2V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 5.5A2 2 0 0 0 18 4h-5v16h5a2 2 0 0 0 2-2V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
+  },
+  "Ko'ngilochar": {
+    color: "#F2A65F",
+    icon: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 4l2.2 5 5.3.5-4 3.6 1.2 5.3L12 15.8 7.3 18.4l1.2-5.3-4-3.6 5.3-.5L12 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+  },
+  "Kommunal": {
+    color: "#F2D95C",
+    icon: '<svg viewBox="0 0 24 24" fill="none"><path d="M13 3 5 13h5l-1 8 8-10h-5l1-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+  },
+  "Sog'liq": {
+    color: "#E2716B",
+    icon: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.5-9.3-8.8C1.2 8 2.6 5 5.8 5c1.9 0 3.3 1.1 4.2 2.4C11 6.1 12.4 5 14.3 5c3.2 0 4.6 3 3.1 6.2C15.1 15.5 12 20 12 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+  },
+  "Boshqa": {
+    color: "#9AA5AC",
+    icon: '<svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/></svg>'
+  }
+};
+
+function catMeta(cat){
+  return CATEGORY_META[cat] || CATEGORY_META['Boshqa'];
+}
+
+let entries = [];
+let selectedCategory = 'Oziq-ovqat';
+let selectedDateISO = todayStr();
+let lastAddedId = null;
+let prevTodayTotal = 0;
+let prevMonthTotal = 0;
+
+function fmt(n){
+  return Math.round(n).toLocaleString('uz-UZ');
+}
+
+function todayStr(){
+  const d = new Date();
+  return d.toISOString().slice(0,10);
+}
+
+function monthKey(dateStr){
+  return dateStr.slice(0,7);
+}
+
+function easeInOutCubic(t){
+  return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3) / 2;
+}
+
+function animateCounter(el, from, to, duration){
+  duration = duration || 280;
+  if(from === to){
+    el.textContent = fmt(to) + " so'm";
+    return;
+  }
+  const start = performance.now();
+  function tick(now){
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = easeInOutCubic(progress);
+    const value = from + (to - from) * eased;
+    el.textContent = fmt(value) + " so'm";
+    if(progress < 1){
+      requestAnimationFrame(tick);
+    }else{
+      el.textContent = fmt(to) + " so'm";
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+function loadEntries(){
+  const statusEl = document.getElementById('status');
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    entries = raw ? JSON.parse(raw) : [];
+    statusEl.textContent = 'Ma\'lumotlar shu qurilmada saqlanadi.';
+  }catch(err){
+    entries = [];
+    statusEl.textContent = 'Hozircha yozuv yo\'q. Birinchi xarajatingizni qo\'shing.';
+  }
+  render();
+}
+
+function saveEntries(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  }catch(err){
+    document.getElementById('status').textContent = 'Saqlashda xatolik yuz berdi.';
+  }
+}
+
+function addEntry(){
+  const amountEl = document.getElementById('amount');
+  const noteEl = document.getElementById('note');
+
+  const amount = parseFloat(amountEl.value);
+  if(!amount || amount <= 0){
+    amountEl.focus();
+    return;
+  }
+  const date = selectedDateISO || todayStr();
+  const category = selectedCategory;
+  const note = noteEl.value.trim();
+
+  const newEntry = {
+    id: Date.now().toString(36),
+    date,
+    category,
+    note,
+    amount
+  };
+  entries.push(newEntry);
+  lastAddedId = newEntry.id;
+
+  amountEl.value = '';
+  noteEl.value = '';
+  amountEl.focus();
+
+  saveEntries();
+  render();
+
+  setTimeout(() => { lastAddedId = null; }, 320);
+}
+
+function deleteEntry(id){
+  entries = entries.filter(e => e.id !== id);
+  saveEntries();
+  render();
+}
+
+function render(){
+  const todayTotal = entries
+    .filter(e => e.date === todayStr())
+    .reduce((s,e) => s + e.amount, 0);
+  animateCounter(document.getElementById('todayTotal'), prevTodayTotal, todayTotal);
+  prevTodayTotal = todayTotal;
+
+  const curMonth = monthKey(todayStr());
+  const monthEntries = entries.filter(e => monthKey(e.date) === curMonth);
+  const monthTotal = monthEntries.reduce((s,e) => s + e.amount, 0);
+  animateCounter(document.getElementById('monthTotal'), prevMonthTotal, monthTotal);
+  prevMonthTotal = monthTotal;
+
+  const listEl = document.getElementById('entriesList');
+  if(entries.length === 0){
+    listEl.innerHTML = '<p class="empty">Hali yozuv yo\'q</p>';
+  }else{
+    const byDate = {};
+    entries.forEach(e => {
+      if(!byDate[e.date]) byDate[e.date] = [];
+      byDate[e.date].push(e);
+    });
+    const dates = Object.keys(byDate).sort().reverse();
+    listEl.innerHTML = dates.map(date => {
+      const dayEntries = byDate[date].slice().reverse();
+      const dayTotal = dayEntries.reduce((s,e) => s + e.amount, 0);
+      const dLabel = new Date(date).toLocaleDateString('uz-UZ', {day:'numeric', month:'short'});
+      const rows = dayEntries.map(e => `
+        <div class="entry${e.id === lastAddedId ? ' entry-enter' : ''}">
+          <span class="name">${escapeHtml(e.note || e.category)}</span>
+          <span class="cat"><span class="cat-icon" style="color:${catMeta(e.category).color}">${catMeta(e.category).icon}</span>${escapeHtml(e.category)}</span>
+          <span class="leader"></span>
+          <span class="amt">${fmt(e.amount)}</span>
+          <button class="del" data-id="${e.id}" aria-label="O'chirish">&times;</button>
+        </div>
+      `).join('');
+      return `
+        <div class="day-group">
+          <div class="day-head"><span>${dLabel}</span><span>${fmt(dayTotal)} so'm</span></div>
+          ${rows}
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.del').forEach(btn => {
+      btn.addEventListener('click', () => deleteEntry(btn.dataset.id));
+    });
+  }
+
+  const breakdownEl = document.getElementById('breakdown');
+  if(monthEntries.length === 0){
+    breakdownEl.innerHTML = '<p class="empty">Shu oy uchun ma\'lumot yo\'q</p>';
+  }else{
+    const byCat = {};
+    monthEntries.forEach(e => {
+      byCat[e.category] = (byCat[e.category] || 0) + e.amount;
+    });
+    const maxVal = Math.max(...Object.values(byCat));
+    const sorted = Object.entries(byCat).sort((a,b) => b[1]-a[1]);
+    breakdownEl.innerHTML = sorted.map(([cat, val]) => {
+      const meta = catMeta(cat);
+      const pct = (val/maxVal*100).toFixed(0);
+      return `
+      <div class="breakdown-row">
+        <span class="cname"><span class="cat-icon" style="color:${meta.color}">${meta.icon}</span><span>${escapeHtml(cat)}</span></span>
+        <span class="bar-bg"><span class="bar-fill" style="width:${pct}%; background:${meta.color}; box-shadow:0 0 8px ${meta.color}80;"></span></span>
+        <span class="bamt">${fmt(val)}</span>
+      </div>
+    `;
+    }).join('');
+  }
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.getElementById('addBtn').addEventListener('click', addEntry);
+document.getElementById('note').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') addEntry();
+});
+document.getElementById('amount').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') addEntry();
+});
+
+// --- Amount stepper (+1000 / -1000) ---
+const amountInput = document.getElementById('amount');
+const amountPlus = document.getElementById('amountPlus');
+const amountMinus = document.getElementById('amountMinus');
+const STEP = 1000;
+
+function stepAmount(delta){
+  const current = parseFloat(amountInput.value) || 0;
+  let next = current + delta;
+  if(next < 0) next = 0;
+  amountInput.value = next;
+  amountInput.focus();
+}
+
+amountPlus.addEventListener('click', () => stepAmount(STEP));
+amountMinus.addEventListener('click', () => stepAmount(-STEP));
+
+// --- Custom category dropdown ---
+const categorySelect = document.getElementById('categorySelect');
+const categoryBtn = document.getElementById('categoryBtn');
+const categoryValue = document.getElementById('categoryValue');
+const categoryIconDisplay = document.getElementById('categoryIconDisplay');
+const categoryList = document.getElementById('categoryList');
+
+function setSelectedCategory(cat){
+  selectedCategory = cat;
+  categoryValue.textContent = cat;
+  categoryIconDisplay.innerHTML = catMeta(cat).icon;
+  categoryIconDisplay.style.color = catMeta(cat).color;
+  categoryList.querySelectorAll('li').forEach(o => o.classList.toggle('active', o.dataset.value === cat));
+}
+
+categoryList.innerHTML = Object.keys(CATEGORY_META).map(cat => `
+  <li role="option" data-value="${cat}"${cat === selectedCategory ? ' class="active"' : ''}>
+    <span class="cat-icon" style="color:${catMeta(cat).color}">${catMeta(cat).icon}</span>
+    <span>${cat}</span>
+  </li>
+`).join('');
+setSelectedCategory(selectedCategory);
+
+categoryBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  dateSelect.classList.remove('open');
+  const isOpen = categorySelect.classList.toggle('open');
+  categoryBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+
+categoryList.addEventListener('click', (e) => {
+  const li = e.target.closest('li');
+  if(!li) return;
+  setSelectedCategory(li.dataset.value);
+  categorySelect.classList.remove('open');
+  categoryBtn.setAttribute('aria-expanded', 'false');
+});
+
+// --- Custom calendar ---
+const dateSelect = document.getElementById('dateSelect');
+const dateBtn = document.getElementById('dateBtn');
+const dateValue = document.getElementById('dateValue');
+const calTitle = document.getElementById('calTitle');
+const calDays = document.getElementById('calDays');
+const calPrev = document.getElementById('calPrev');
+const calNext = document.getElementById('calNext');
+const calToday = document.getElementById('calToday');
+const calClose = document.getElementById('calClose');
+
+const UZ_MONTHS = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+
+function isoFromParts(y, m, d){
+  return `${y.toString().padStart(4,'0')}-${(m+1).toString().padStart(2,'0')}-${d.toString().padStart(2,'0')}`;
+}
+
+function formatDisplayDate(iso){
+  const [y,m,d] = iso.split('-');
+  return `${d}.${m}.${y}`;
+}
+
+const todayISO = todayStr();
+let [calYear, calMonth] = selectedDateISO.split('-').map(Number);
+calMonth -= 1;
+
+function renderCalendar(){
+  calTitle.textContent = `${UZ_MONTHS[calMonth]} ${calYear}`;
+
+  const firstOfMonth = new Date(calYear, calMonth, 1);
+  let startOffset = firstOfMonth.getDay() - 1;
+  if(startOffset < 0) startOffset = 6;
+
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const prevMonthDays = new Date(calYear, calMonth, 0).getDate();
+
+  const cells = [];
+  for(let i = startOffset; i > 0; i--){
+    const d = prevMonthDays - i + 1;
+    const m = calMonth === 0 ? 11 : calMonth - 1;
+    const y = calMonth === 0 ? calYear - 1 : calYear;
+    cells.push({ d, iso: isoFromParts(y, m, d), muted: true });
+  }
+  for(let d = 1; d <= daysInMonth; d++){
+    cells.push({ d, iso: isoFromParts(calYear, calMonth, d), muted: false });
+  }
+  let nextDay = 1;
+  while(cells.length % 7 !== 0){
+    const m = calMonth === 11 ? 0 : calMonth + 1;
+    const y = calMonth === 11 ? calYear + 1 : calYear;
+    cells.push({ d: nextDay, iso: isoFromParts(y, m, nextDay), muted: true });
+    nextDay++;
+  }
+
+  calDays.innerHTML = cells.map(c => {
+    const classes = ['cal-day'];
+    if(c.muted) classes.push('muted');
+    if(c.iso === todayISO) classes.push('today');
+    if(c.iso === selectedDateISO) classes.push('selected');
+    return `<button type="button" class="${classes.join(' ')}" data-iso="${c.iso}">${c.d}</button>`;
+  }).join('');
+}
+
+function openCalendar(){
+  categorySelect.classList.remove('open');
+  dateSelect.classList.add('open');
+  dateBtn.setAttribute('aria-expanded', 'true');
+  renderCalendar();
+}
+
+function closeCalendar(){
+  dateSelect.classList.remove('open');
+  dateBtn.setAttribute('aria-expanded', 'false');
+}
+
+dateBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if(dateSelect.classList.contains('open')){
+    closeCalendar();
+  }else{
+    openCalendar();
+  }
+});
+
+calDays.addEventListener('click', (e) => {
+  const btn = e.target.closest('.cal-day');
+  if(!btn) return;
+  selectedDateISO = btn.dataset.iso;
+  dateValue.textContent = formatDisplayDate(selectedDateISO);
+  closeCalendar();
+});
+
+calPrev.addEventListener('click', (e) => {
+  e.stopPropagation();
+  calMonth--;
+  if(calMonth < 0){ calMonth = 11; calYear--; }
+  renderCalendar();
+});
+
+calNext.addEventListener('click', (e) => {
+  e.stopPropagation();
+  calMonth++;
+  if(calMonth > 11){ calMonth = 0; calYear++; }
+  renderCalendar();
+});
+
+calToday.addEventListener('click', (e) => {
+  e.stopPropagation();
+  selectedDateISO = todayISO;
+  [calYear, calMonth] = todayISO.split('-').map(Number);
+  calMonth -= 1;
+  dateValue.textContent = formatDisplayDate(selectedDateISO);
+  renderCalendar();
+});
+
+calClose.addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeCalendar();
+});
+
+dateValue.textContent = formatDisplayDate(selectedDateISO);
+
+document.addEventListener('click', () => {
+  categorySelect.classList.remove('open');
+  categoryBtn.setAttribute('aria-expanded', 'false');
+  closeCalendar();
+});
+
+// --- Bottom nav / tab switching ---
+const navItems = document.querySelectorAll('.nav-item');
+const views = document.querySelectorAll('.view');
+
+function switchView(name){
+  views.forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  navItems.forEach(n => n.classList.toggle('active', n.dataset.view === name));
+}
+
+navItems.forEach(n => {
+  n.addEventListener('click', () => switchView(n.dataset.view));
+});
+
+document.getElementById('fabBtn').addEventListener('click', () => {
+  switchView('home');
+  setTimeout(() => document.getElementById('amount').focus(), 260);
+});
+
+loadEntries();
+
+// --- PWA: service worker registration ---
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+// --- PWA: install prompt (Android/Chrome) ---
+let deferredPrompt = null;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.classList.add('show');
+});
+
+installBtn.addEventListener('click', async () => {
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.classList.remove('show');
+});
+
+window.addEventListener('appinstalled', () => {
+  installBtn.classList.remove('show');
+});
+</script>
+</body>
+</html>
